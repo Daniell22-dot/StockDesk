@@ -6,11 +6,13 @@ credentials and provider calls off Android and Windows clients.
 
 ## Current status
 
-This is a secure project skeleton with a health endpoint only. It does **not**
-yet initiate STK pushes or exchange/revoke Buni tokens. The token and revoke
-URLs are configured from the details provided, but the Buni OAuth request
-format and the STK initiation/status/callback contract have not yet been
-verified. No payment endpoint is exposed until those details are confirmed.
+This is a layered project skeleton with separate application setup, API
+controllers/router, and configuration. It exposes a health endpoint only. It
+does **not** yet initiate STK pushes or exchange/revoke Buni tokens. The token
+and revoke URLs are configured from the details provided, but the Buni OAuth
+request format and the STK initiation/status/callback contract have not yet
+been verified. No payment endpoint is exposed until those details are
+confirmed.
 
 The existing `InventoryPOS.Web` project is a separate `Hello World` stub; this
 backend is independent and has its own Git repository.
@@ -39,8 +41,24 @@ backend is independent and has its own Git repository.
 
 5. Check `http://127.0.0.1:8000/health`.
 
-The service currently does not read or transmit the configured credentials.
-Do not expose a development server directly to the internet.
+Settings are defined in `src/stockdesk_backend/core/config.py`. They load the
+named Buni environment variables and keep credentials as secret values. The
+service currently does not transmit credentials to Buni. Do not expose a
+development server directly to the internet.
+
+## Project layout
+
+```text
+src/stockdesk_backend/
+  api/
+    controllers/        HTTP endpoint handlers
+    router.py           API route aggregation
+  core/
+    config.py           Environment-based settings
+  app.py                FastAPI application factory
+  main.py               ASGI entry point
+tests/
+```
 
 ## Validation
 

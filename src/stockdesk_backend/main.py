@@ -1,8 +1,3 @@
-from fastapi import FastAPI
+from stockdesk_backend.app import create_app
 
-app = FastAPI(title="StockDesk Buni Backend", version="0.1.0")
-
-
-@app.get("/health", tags=["health"])
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+app = create_app()
